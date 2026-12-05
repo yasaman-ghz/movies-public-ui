@@ -50,8 +50,13 @@ The public-facing frontend for the **Fireworks** Movie Reviews N-tier system. Th
    npm install
    ```
 
-3. **Configure the API URL:**
-   Update the API base URL in the source code (or `.env` file) to match the local port of your running ASP.NET Core API (e.g., `https://localhost:7123`).
+3. **Verify the API URL in `.env`:**
+   This repository includes a `.env` file pre-configured with the local API port (`VITE_API_HTTPS_URL`). If your ASP.NET Core API runs on a different local port, update it in `.env`:
+   ```env
+   VITE_API_HTTPS_URL=https://localhost:7271
+   ```
+   *(Note: Ensure **Azurite** is also running locally so movie poster images load from `127.0.0.1:10000`.)*
+
 
 4. **Start the development server:**
    ```bash
