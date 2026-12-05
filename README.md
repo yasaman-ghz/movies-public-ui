@@ -1,32 +1,73 @@
-# React + TypeScript + Vite
+# 🎆 Fireworks — Movie Reviews Public Web Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The public-facing frontend for the **Fireworks** Movie Reviews N-tier system. This single-page application allows moviegoers to browse films, view average critic scores, and read detailed movie information alongside published critic reviews.
 
-Currently, two official plugins are available:
+## 🏗️ System Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Fireworks** serves as the **Presentation Tier** for public visitors and consumes data from a custom backend API:
 
-## React Compiler
+* **Public Frontend (This Repo):** React + TypeScript + Vite + Tailwind CSS
+* **Backend Web API:** ASP.NET Core Web API (serves movie and review JSON data)
+* **Admin Portal:** ASP.NET Core MVC secured with Auth0 (used by staff to manage movies and publish reviews)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the Oxlint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+* **Movie Catalog (Home Page):** Displays all available movies in a responsive grid with poster artwork, titles, and average critic scores (e.g., `4 / 5`).
+* **Movie Details & Critic Reviews:** Selecting any movie opens a dedicated details view displaying full movie information and all published critic reviews, including each critic's name and rating.
+* **Responsive Design:** Built with Tailwind CSS for clean viewing across desktop, tablet, and mobile screens.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+---
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 🛠️ Tech Stack
+
+* **Framework:** [React 19](https://react.dev) with [TypeScript](https://typescriptlang.org)
+* **Build Tool:** [Vite](https://vite.dev)
+* **Styling:** [Tailwind CSS v4](https://tailwindcss.com)
+* **Routing:** [React Router](https://reactrouter.com)
+* **Linter:** [Oxlint](https://oxc.rs)
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+* [Node.js](https://nodejs.org) (v18 or higher) and `npm`
+* The **Fireworks ASP.NET Core Web API** running locally with CORS enabled for `http://localhost:5173`
+
+### Installation & Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com<your-username>/MoviesPublicUI.git
+   cd MoviesPublicUI
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Configure the API URL:**
+   Update the API base URL in the source code (or `.env` file) to match the local port of your running ASP.NET Core API (e.g., `https://localhost:7123`).
+
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+5. Open **`http://localhost:5173`** in your browser to view the application.
+
+---
+
+## 📜 Available Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts the local Vite development server with Hot Module Replacement (HMR). |
+| `npm run build` | Type-checks the project and builds an optimized production bundle in `dist/`. |
+| `npm run lint` | Runs Oxlint to check for code and TypeScript issues. |
+| `npm run preview` | Previews the production build locally. |
+
