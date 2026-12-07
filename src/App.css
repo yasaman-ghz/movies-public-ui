@@ -1,3 +1,21 @@
+:root {
+  --my-bg-dark: #363946;
+  /*Google search engine AI was used to partially generate css styles, */
+  --my-muted-purple: #A09CB0;
+  /*give me the names of the right classes and attributes to use, make suggestions, and */
+  --my-accent-gold: #C6A15B;
+  /*give me links to find the best source of information to successfully achieve the design that I had planned.*/
+  --my-dark-red: #A44A3F;
+  --my-bright-red: #F24236;
+  /* Mapping palette variables to default Bootstrap properties */
+  --bs-body-bg: var(--my-bg-dark);
+  --bs-body-color: var(--my-accent-gold);
+  --bs-primary: var(--my-accent-gold);
+  /*setting the global body font to Source Sans 3 */
+  --bs-body-font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;

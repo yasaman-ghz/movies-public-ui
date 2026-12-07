@@ -20,19 +20,23 @@ export default function AllMovies() {
         const reviews = m.criticReviews ?? [];
         if (!reviews.length) return 'No reviews';
         const avg = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
-        return `${avg.toFixed(1)} out of 5`;
+        return `${avg.toFixed(1)}/5`;
     };
 
     return (
-        <main>
-            <h1>Movies</h1>
+        <div style={{ backgroundColor: 'var(--my-bg-dark)', color: 'var(--my-accent-gold)' }}>
+            <h2 style={{ textAlign: 'center', margin: '16px 0', fontWeight: 'bold' , fontSize: '48px'}}>Movies</h2>
+            <div className="movies-grid" style={{ display: 'grid', justifyContent: 'center', gridTemplateColumns: 'repeat(auto-fill, minmax(400px, 1fr))', width: '100%' }} >
             {movies.map((m) => (
+                <div className="movie-card" style={{ padding: '8px', borderRadius: '4px', textAlign: 'center' , display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <Link key={m.id} to={`/movies/${m.id}`}>
-                    <img src={m.imageUrl} alt={m.title} />
-                    <h2>{m.title}</h2>
-                    <p>{avgScore(m)}</p>
+                    <img src={m.imageUrl} alt={m.title} style={{height: '500px'}}/>
+                    <h3>{m.title}</h3>
+                    <p>Average score: {avgScore(m)}</p>
                 </Link>
+                </div>
             ))}
-        </main>
+            </div>
+        </div>
     );
 }

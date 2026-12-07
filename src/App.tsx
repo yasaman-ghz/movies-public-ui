@@ -1,5 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
-import AllMovies from './pages/AllMovies';
+import AllMovies from './pages/Home';
 import MovieDetails from './pages/MovieDetails';
 
 export default function App() {

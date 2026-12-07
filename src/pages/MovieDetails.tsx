@@ -17,9 +17,9 @@ export default function MovieDetails() {
     if (!movie) return <p>Loading...</p>;
 
     return (
-        <main>
+        <main style={{ display: 'grid', placeItems: 'center', padding: '16px' }}>
             <Link to="/">Back</Link>
-            <img src={movie.imageUrl} alt={movie.title} />
+            <img src={movie.imageUrl} alt={movie.title} style={{height: '600px'}} />
             <h1>{movie.title}</h1>
             <p>{movie.genre?.title} | {movie.audienceRating?.title} | {movie.runtime}m</p>
             <p>{movie.synopsis}</p>

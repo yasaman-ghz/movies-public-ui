@@ -6,8 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fireworks</title>
   </head>
-  <body>
-    <div id="root"></div>
+  <body style="background-color: var(--my-bg-dark); color: var(--my-accent-gold);">
+    <header style="display: grid; place-items: center; padding: 5px; background-color:var(--my-bg-dark);">
+        <img src="/fireworks-logo.png" alt="Fireworks" style="height: 200px; justify-self: start;" />
+    </header>
+    <main style="background-color: var(--my-bg-dark);">
+      <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    </main>
+    <footer style="text-align: center; padding: 16px; background-color: var(--my-bg-dark);">
+      <p>&copy; 2024 Fireworks</p>
+    </footer>
   </body>
 </html>
