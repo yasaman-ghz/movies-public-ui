@@ -14,24 +14,42 @@ export default function MovieDetails() {
             .then(setMovie);
     }, [id]);
 
-    if (!movie) return <p>Loading...</p>;
+    if (!movie) return <p className="p-4 text-center text-muted-purple">Loading...</p>;
 
     return (
-        <main style={{ display: 'grid', placeItems: 'center', padding: '16px' }}>
-            <Link to="/">Back</Link>
-            <img src={movie.imageUrl} alt={movie.title} style={{height: '600px'}} />
-            <h1>{movie.title}</h1>
-            <p>{movie.genre?.title} | {movie.audienceRating?.title} | {movie.runtime}m</p>
-            <p>{movie.synopsis}</p>
+        <main className="max-w-5xl mx-auto p-4">
+            <Link to="/" className="text-accent-gold hover:underline inline-block mb-6">
+                &larr; Back
+            </Link>
 
-            <h2>Critic Reviews</h2>
-            {movie.criticReviews?.map((r) => (
-                <div key={r.id}>
-                    <h3>{r.title} ({r.rating}/5)</h3>
-                    <p>By {r.user?.name}</p>
-                    <p>{r.description}</p>
+            <div className="flex flex-col md:flex-row gap-8 items-start mb-10">
+                <img
+                    src={movie.imageUrl}
+                    alt={movie.title}
+                    className="h-[600px] w-auto object-cover rounded shrink-0"
+                />
+                <div>
+                    <h1 className="text-4xl font-bold text-accent-gold">{movie.title}</h1>
+                    <p className="text-sm text-muted-purple mt-2">
+                        {movie.genre?.title} | {movie.audienceRating?.title} | {movie.runtime}m
+                    </p>
+                    <p className="mt-4 leading-relaxed max-w-prose">{movie.synopsis}</p>
                 </div>
-            ))}
+            </div>
+
+            <h2 className="text-2xl font-bold text-accent-gold mb-4">Critic Reviews</h2>
+            <div className="space-y-4">
+                {movie.criticReviews?.map((r) => (
+                    <div key={r.id} className="bg-surface p-4 rounded border border-white/10">
+                        <h3 className="font-semibold">
+                            {r.title} ({r.rating}/5)
+                        </h3>
+                        <p className="text-sm text-muted-purple">By {r.user?.name}</p>
+                        <p className="mt-2 max-w-prose">{r.description}</p>
+                    </div>
+                ))}
+            </div>
         </main>
     );
 }
+

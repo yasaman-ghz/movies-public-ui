@@ -4,7 +4,7 @@ import type { Movie } from '../types/movie';
 
 const API_URL = import.meta.env.VITE_API_HTTPS_URL;
 
-export default function AllMovies() {
+export default function Home({ search }: { search: string }) {
     const [movies, setMovies] = useState<Movie[]>([]);
 
     useEffect(() => {
@@ -23,20 +23,32 @@ export default function AllMovies() {
         return `${avg.toFixed(1)}/5`;
     };
 
+    const query = search.trim().toLowerCase();
+    const filtered = query
+        ? movies.filter((m) => m.title.toLowerCase().includes(query))
+        : movies;
+
     return (
-        <div style={{ backgroundColor: 'var(--my-bg-dark)', color: 'var(--my-accent-gold)' }}>
-            <h2 style={{ textAlign: 'center', margin: '16px 0', fontWeight: 'bold' , fontSize: '48px'}}>Movies</h2>
-            <div className="movies-grid" style={{ display: 'grid', justifyContent: 'center', gridTemplateColumns: 'repeat(auto-fill, minmax(400px, 1fr))', width: '100%' }} >
-            {movies.map((m) => (
-                <div className="movie-card" style={{ padding: '8px', borderRadius: '4px', textAlign: 'center' , display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                <Link key={m.id} to={`/movies/${m.id}`}>
-                    <img src={m.imageUrl} alt={m.title} style={{height: '500px'}}/>
-                    <h3>{m.title}</h3>
-                    <p>Average score: {avgScore(m)}</p>
-                </Link>
+        <main className="max-w-5xl mx-auto px-4 py-8 text-accent-gold">
+            {filtered.length ? (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+                    {filtered.map((m) => (
+                        <Link
+                            key={m.id}
+                            to={`/movies/${m.id}`}
+                            className="bg-bg-dark rounded-lg overflow-hidden shadow-[0_0_16px_rgba(160,156,176,0.28)] hover:shadow-[0_0_22px_rgba(160,156,176,0.45)] transition flex flex-col"
+                        >
+                            <img src={m.imageUrl} alt={m.title} className="w-full h-64 object-cover" />
+                            <div className="p-3 text-left">
+                                <p className="text-sm font-semibold text-accent-gold">★ {avgScore(m)}</p>
+                                <h2 className="mt-0.5 font-semibold text-ink truncate">{m.title}</h2>
+                            </div>
+                        </Link>
+                    ))}
                 </div>
-            ))}
-            </div>
-        </div>
+            ) : (
+                <p className="text-center text-muted-purple">No movies match "{search}".</p>
+            )}
+        </main>
     );
 }
