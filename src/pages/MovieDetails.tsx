@@ -16,6 +16,12 @@ export default function MovieDetails() {
 
     if (!movie) return <p className="p-4 text-center text-muted-purple">Loading...</p>;
 
+    const formatRuntime = (mins: number) => {
+        const hours = Math.floor(mins / 60);
+        const minutes = mins % 60;
+        return `${mins}m (${hours}h ${minutes}m)`;
+    };
+
     return (
         <main className="max-w-5xl mx-auto p-4">
             <Link to="/" className="text-accent-gold hover:underline inline-block mb-6">
@@ -29,15 +35,19 @@ export default function MovieDetails() {
                     className="h-[600px] w-auto object-cover rounded shrink-0"
                 />
                 <div>
-                    <h1 className="text-4xl font-bold text-accent-gold">{movie.title}</h1>
+                    <h1 className="text-[42px] font-bold text-accent-gold text-firework">
+                        {movie.title}
+                    </h1>
                     <p className="text-sm text-muted-purple mt-2">
-                        {movie.genre?.title} | {movie.audienceRating?.title} | {movie.runtime}m
+                        {movie.genre?.title} | {movie.audienceRating?.title} | {formatRuntime(movie.runtime)}
                     </p>
                     <p className="mt-4 leading-relaxed max-w-prose">{movie.synopsis}</p>
                 </div>
             </div>
 
-            <h2 className="text-2xl font-bold text-accent-gold mb-4">Critic Reviews</h2>
+            <h2 className="text-[32px] font-bold text-accent-gold text-firework mb-4">
+                Reviews
+                </h2>
             <div className="space-y-4">
                 {movie.criticReviews?.map((r) => (
                     <div key={r.id} className="bg-surface p-4 rounded border border-white/10">
